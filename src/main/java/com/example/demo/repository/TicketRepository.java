@@ -7,5 +7,6 @@ import java.util.List;
 
 @Repository
 public interface TicketRepository extends JpaRepository<Ticket, String> {
-    List<Ticket> findByUserProfile_UserProfileId(String userProfileId);
+    // Змінюємо на findByUser_Id (шукаємо в полі user по його полю id)
+    List<Ticket> findByUser_Id(String userId);
 }

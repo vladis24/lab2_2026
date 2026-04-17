@@ -5,6 +5,7 @@ import com.example.demo.service.FlightService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
+import org.springframework.security.access.prepost.PreAuthorize;
 
 @RestController
 @RequestMapping("/flights")
@@ -13,6 +14,7 @@ public class FlightController {
     @Autowired
     private FlightService service;
 
+    @PreAuthorize("hasAnyRole('ROLE_ADMIN', 'ROLE_USER')")
     @GetMapping
     public List<Flight> getAll() {
         return service.findAll();
@@ -24,6 +26,7 @@ public class FlightController {
     }
 
     // ОБОВ'ЯЗКОВО ДОДАЙ @PostMapping
+    @PreAuthorize("hasRole('ROLE_ADMIN')")
     @PostMapping
     public Flight create(@RequestBody Flight flight) {
         return service.save(flight);

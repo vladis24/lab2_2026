@@ -17,10 +17,12 @@ public class TicketService {
     }
 
     public List<Ticket> findByUserId(String userId) {
-        return ticketRepository.findByUserProfile_UserProfileId(userId);
+        // Викликаємо оновлений метод
+        return ticketRepository.findByUser_Id(userId);
     }
 
     public Ticket save(Ticket ticket) {
         return ticketRepository.save(ticket);
     }
 }
+

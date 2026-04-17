@@ -17,8 +17,8 @@ public class Ticket {
     private Flight flight;
 
     @ManyToOne
-    @JoinColumn(name = "user_profile_id")
-    private UserProfile userProfile;
+    @JoinColumn(name = "user_id")
+    private User user; // Назва поля має бути 'user'
 
     private String pnr;
 
